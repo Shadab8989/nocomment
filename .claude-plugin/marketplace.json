@@ -1,0 +1,14 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "nocomment",
+  "description": "No comment. Stops the junk comments AI writes into your code.",
+  "owner": { "name": "Shadab Ahmed Khan", "url": "https://github.com/Shadab8989" },
+  "plugins": [
+    {
+      "name": "nocomment",
+      "description": "A hook that blocks junk AI comments before they reach your files. Claude rewrites the edit without them.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

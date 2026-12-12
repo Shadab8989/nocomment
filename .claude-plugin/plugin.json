@@ -1,0 +1,9 @@
+{
+  "name": "nocomment",
+  "version": "0.1.0",
+  "description": "Stops the junk comments AI writes into your code: change narration (\"Added null check\"), chat talk (\"as requested\"), comments that repeat the code, and \"... existing code ...\" placeholders that delete real code.",
+  "author": { "name": "Shadab Ahmed Khan", "url": "https://github.com/Shadab8989" },
+  "repository": "https://github.com/Shadab8989/nocomment",
+  "license": "MIT",
+  "keywords": ["comments", "code-quality", "ai-slop", "hooks", "clean-code", "pre-commit"]
+}
