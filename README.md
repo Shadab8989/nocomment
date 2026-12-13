@@ -48,10 +48,10 @@ Restart Claude Code. Needs **Python 3.9+** (`python3 --version` or `python --ver
 
 ## Using Cursor, Codex, Copilot or another tool?
 
-Use it as a git pre-commit check. It checks only the lines you are about to commit:
+Use it as a git pre-commit check. The script is pinned to release `v0.1.0`, so what runs on your machine never changes unless you download it again. It checks only the lines you are about to commit:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Shadab8989/nocomment/main/hooks/nocomment.py -o .git/hooks/nocomment.py
+curl -fsSL https://raw.githubusercontent.com/Shadab8989/nocomment/v0.1.0/hooks/nocomment.py -o .git/hooks/nocomment.py
 cat > .git/hooks/pre-commit <<'EOF'
 #!/bin/sh
 for p in python3 python; do
@@ -75,6 +75,7 @@ A commit that adds junk comments stops and lists them.
 - It sometimes flags a fine comment. Measured on Python 3.12's own `Lib` folder (114,822 human-written comments, every line counted as new, which is the worst case), it flagged 0.46%. On the npm CLI folder (25,955 comments, mostly JavaScript) it flagged 0.29%. Most were short section labels and old change notes. Run it on your own code: `python scripts/false_positives.py <folder>`.
 - When it wrongly flags a comment, Claude just rewords it (one extra step), or you add `nocomment:keep`.
 - Python docstrings are not checked.
+- It only ever blocks. It never approves an action for you, never sends anything over the network, never changes your files, and adds nothing to your repo. A normal check takes under 0.1 seconds.
 - On Windows, Claude Code runs hooks through Git Bash (it comes with Git for Windows). The hook tries `python3`, then `python`.
 
 ## Tests
