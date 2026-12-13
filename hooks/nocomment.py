@@ -28,7 +28,9 @@ HTML = {"html", "htm", "xml", "vue", "svelte", "php"}
 # Comments that are tooling or tracked work, not prose: never flagged.
 SKIP = re.compile(r"^(!|-\*-|type:|noqa|pylint|mypy|pyright|ruff|fmt:|isort|eslint|prettier|"
                   r"@ts-|ts-|istanbul|c8 |nolint|#?region|#?endregion|pragma|todo|fixme|"
-                  r"xxx|hack|spdx|copyright|license|@|<reference|\$)", re.I)
+                  r"xxx|hack|spdx|copyright|license|@|<reference|\$|go:|\+build|nosec|rubocop|phpcs|"
+                  r"phpstan|psalm|biome-|deno-|tslint|jshint|nosonar|nosemgrep|swiftlint|clang-format)",
+                  re.I)
 
 # "the user" alone is left out on purpose: in code it usually means the app's end user.
 CHAT = re.compile(

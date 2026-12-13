@@ -42,7 +42,7 @@ Restart Claude Code. Needs **Python 3.9+** (`python3 --version` or `python --ver
 
 - Comments that explain **why**: `# The bank API drops ~1% of calls, so retry with backoff`
 - Comments that were already there. Only lines the edit **adds** are checked.
-- `TODO`/`FIXME`, license headers, shebangs, linter switches (`# noqa`, `// eslint-disable`, `# type: ignore`), JSDoc `@param` lines, `### Section ###` banners.
+- `TODO`/`FIXME`, license headers, shebangs, tool directives (`# noqa`, `// eslint-disable`, `# type: ignore`, `//go:build`, `# rubocop:disable`), JSDoc `@param` lines, `### Section ###` banners.
 - Non-code files: Markdown, JSON, plain text.
 - Any line with `nocomment:keep` in it.
 
@@ -72,7 +72,7 @@ A commit that adds junk comments stops and lists them.
 ## Honest limits
 
 - It matches patterns. It catches the common junk, not every useless comment.
-- It sometimes flags a fine comment. Measured on Python 3.12's own `Lib` folder (114,822 human-written comments, every line counted as new, which is the worst case), it flagged 0.46%. Most were one-word labels and old change notes. Run it on your own code: `python scripts/false_positives.py <folder>`.
+- It sometimes flags a fine comment. Measured on Python 3.12's own `Lib` folder (114,822 human-written comments, every line counted as new, which is the worst case), it flagged 0.46%. On the npm CLI folder (25,955 comments, mostly JavaScript) it flagged 0.29%. Most were short section labels and old change notes. Run it on your own code: `python scripts/false_positives.py <folder>`.
 - When it wrongly flags a comment, Claude just rewords it (one extra step), or you add `nocomment:keep`.
 - Python docstrings are not checked.
 - On Windows, Claude Code runs hooks through Git Bash (it comes with Git for Windows). The hook tries `python3`, then `python`.
@@ -84,7 +84,7 @@ pip install pytest
 pytest -q
 ```
 
-82 tests: every rule, the comments it must leave alone (including false positives found in Python's standard library), old vs new lines, the hook's JSON output, and real git repos for the pre-commit mode. CI runs them on Linux, macOS and Windows.
+87 tests: every rule, the comments it must leave alone (including false positives found in Python's standard library), old vs new lines, the hook's JSON output, and real git repos for the pre-commit mode. CI runs them on Linux, macOS and Windows.
 
 ## Contributing
 

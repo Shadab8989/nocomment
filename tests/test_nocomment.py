@@ -268,3 +268,14 @@ def test_comment_of_trailing_outside_strings():
     toks = (["#"], False, False)
     assert nc.comment_of('x = "a # b"', *toks) is None
     assert nc.comment_of('x = "a"  # real', *toks) == ("real", 'x = "a" ')
+
+
+@pytest.mark.parametrize("path,code", [
+    ("a.go", "//go:build linux\npackage main\n"),
+    ("a.go", "//go:generate stringer -type=Pill\n"),
+    ("a.rb", "# rubocop:disable Metrics/AbcSize\ndef abc_size; end\n"),
+    ("a.php", "// phpcs:ignore Generic.Files.LineLength\n$x = 1;\n"),
+    ("a.ts", "// biome-ignore lint: generated file\nexport const lint = 1\n"),
+])
+def test_tool_directives_allowed(path, code):
+    assert reasons(path, code) == []
