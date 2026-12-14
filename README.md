@@ -16,7 +16,7 @@ Three comments, zero information, and the last one just deleted your code.
 
 nocomment is a Claude Code hook that catches these **before** they reach your file. Claude gets a short note, rewrites the edit without them, and you never see them.
 
-Why a hook and not a rule in `CLAUDE.md`? Because rules don't hold. From [anthropics/claude-code#65961](https://github.com/anthropics/claude-code/issues/65961) (262 upvotes, still open): "A clear, mandatory rule in CLAUDE.md does not reliably suppress it."
+Why a hook and not a rule in `CLAUDE.md`? Because rules don't hold. From [anthropics/claude-code#65961](https://github.com/anthropics/claude-code/issues/65961) (260+ upvotes, still open): "A clear, mandatory rule in CLAUDE.md does not reliably suppress it."
 
 ## Install
 
@@ -25,6 +25,13 @@ In Claude Code:
 ```
 /plugin marketplace add Shadab8989/nocomment
 /plugin install nocomment@nocomment
+```
+
+Or from a terminal:
+
+```
+claude plugin marketplace add Shadab8989/nocomment
+claude plugin install nocomment@nocomment
 ```
 
 Restart Claude Code. Needs **Python 3.9+** (`python3 --version` or `python --version`).
@@ -86,7 +93,7 @@ pip install pytest
 pytest -q
 ```
 
-87 tests: every rule, the comments it must leave alone (including false positives found in Python's standard library), old vs new lines, the hook's JSON output, and real git repos for the pre-commit mode. CI runs them on Linux, macOS and Windows.
+87 tests: every rule, the comments it must leave alone (including false positives found in Python's standard library), old vs new lines, the hook's JSON output, and real git repos for the pre-commit mode. CI runs them on Linux and Windows, Python 3.9 to 3.14.
 
 ## Contributing
 
