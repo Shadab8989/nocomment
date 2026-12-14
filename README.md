@@ -75,6 +75,7 @@ A commit that adds junk comments stops and lists them.
 - It sometimes flags a fine comment. Measured on Python 3.12's own `Lib` folder (114,822 human-written comments, every line counted as new, which is the worst case), it flagged 0.46%. On the npm CLI folder (25,955 comments, mostly JavaScript) it flagged 0.29%. Most were short section labels and old change notes. Run it on your own code: `python scripts/false_positives.py <folder>`.
 - When it wrongly flags a comment, Claude just rewords it (one extra step), or you add `nocomment:keep`.
 - Python docstrings are not checked.
+- It checks code written with Claude's Write and Edit tools. Code written through a shell command (`cat > file`, `Set-Content`) is not checked as it is written; the git pre-commit mode catches it when you commit.
 - It only ever blocks. It never approves an action for you, never sends anything over the network, never changes your files, and adds nothing to your repo. A normal check takes under 0.1 seconds.
 - On Windows, Claude Code runs hooks through Git Bash (it comes with Git for Windows). The hook tries `python3`, then `python`.
 
